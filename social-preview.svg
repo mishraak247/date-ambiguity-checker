@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Date Ambiguity Checker">
+<rect width="1280" height="640" fill="#0a0f1e"/>
+<text x="80" y="210" font-family="system-ui,sans-serif" font-size="76" font-weight="800" fill="#f7f7f2">Date Ambiguity Checker</text>
+<text x="80" y="300" font-family="system-ui,sans-serif" font-size="40" fill="#f7f7f2">Is 03/04 March 4 or 3 April?</text>
+<text x="80" y="370" font-family="system-ui,sans-serif" font-size="40" fill="#2dd4bf">Prove DD/MM vs MM/DD from evidence — never guess.</text>
+<text x="80" y="500" font-family="ui-monospace,monospace" font-size="34" fill="#f7f7f2">03/04/2026 + 25/03/2026 → 2026-04-03</text>
+</svg>
