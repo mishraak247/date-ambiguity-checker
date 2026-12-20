@@ -28,7 +28,18 @@ auditCSVColumn('name,joined\nAsha,03/04/2026\nRavi,25/03/2026\n', 'joined').csv;
 // 'name,joined\nAsha,2026-04-03\nRavi,2026-03-25\n'
 ```
 
-Run the example: `node examples/example.mjs` · Run tests: `npm test` (11 tests: known values, leap years, mixed/unprovable refusal, CSV quoting, 500-case seeded property test, EN/HI/MR parity).
+Run the example: `node examples/example.mjs` · Run tests: `npm test` (CLI exit codes, known values, leap years, mixed/unprovable refusal, CSV quoting, 500-case seeded property test, EN/HI/MR parity).
+
+## Command line
+
+Pass a CSV file and a column name from its header. The CLI prints the verdict without changing the file. Use `--json` for a summary with `verdict`, `order` and `counts` instead of the raw rows.
+
+```sh
+node bin/date-ambiguity-checker.mjs people.csv joined
+node bin/date-ambiguity-checker.mjs --json people.csv joined
+```
+
+The installed command is `date-ambiguity-checker`. For CI, exit code **0** means the order is proven or all dates are unambiguous, **1** means the order is unprovable, mixed or the column is empty, and **2** means a usage, file or column error (see stderr). The exit code checks date order, not calendar validity; see `counts.invalid` in JSON for invalid dates.
 
 ## Verdicts
 
@@ -52,7 +63,7 @@ v0.1.0, working and tested. Numeric dates only (`DD/MM/YYYY`, `MM/DD/YYYY`, `-`/
 
 ## Roadmap
 
-See GitHub issues: month-name formats, whole-CSV multi-column audit, CLI, and a spreadsheet add-on guide.
+See GitHub issues: month-name formats, whole-CSV multi-column audit, and a spreadsheet add-on guide.
 
 ## Contributing & licence
 
