@@ -4,6 +4,7 @@
   "description": "Prove whether a CSV date column is DD/MM or MM/DD from evidence rows — and refuse to guess when it cannot be proven. Local-first, zero dependencies.",
   "type": "module",
   "main": "src/core.mjs",
+  "bin": { "date-ambiguity-checker": "./bin/date-ambiguity-checker.mjs" },
   "exports": { ".": "./src/core.mjs", "./locales": "./src/locales.mjs" },
   "scripts": { "test": "node --test", "sync-docs": "cp src/core.mjs docs/core.mjs && cp src/locales.mjs docs/locales.mjs" },
   "keywords": ["csv","date","iso8601","data-quality","excel","ambiguity","dd-mm-yyyy","mm-dd-yyyy"],
