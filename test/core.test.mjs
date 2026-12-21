@@ -13,6 +13,32 @@ test('known values: proof rows', () => {
   assert.equal(classifyValue('29/02/2024').kind, 'day-first-proof'); // leap year
   assert.equal(classifyValue('29/02/2026').kind, 'invalid');          // not a leap year
 });
+test('named months convert without proving a numeric date order', () => {
+  const named = auditDates(['3 Apr 2026','Apr 3 2026','February 29, 2024']);
+  assert.equal(named.verdict,'ALL_UNAMBIGUOUS');
+  assert.equal(named.counts.monthName,3);
+  assert.equal(named.counts.iso,0);
+  assert.deepEqual(named.converted,['2026-04-03','2026-04-03','2024-02-29']);
+  assert.equal(classifyValue('29 Feb 2026').reason,'not-a-calendar-date');
+  assert.equal(classifyValue('31 April 2026').kind,'invalid');
+  assert.equal(classifyValue('3 Apple 2026').kind,'invalid');
+  const mixed = auditDates(['25 Apr 2026','03/04/2026']);
+  assert.equal(mixed.verdict,'UNPROVABLE');
+  assert.deepEqual(mixed.evidence,[]);
+  assert.deepEqual(mixed.converted,['2026-04-25',null]);
+  assert.equal(auditCSVColumn('d\nApr 25 2026\n03/04/2026\n','d').csv,null);
+  assert.equal(auditCSVColumn('d\n"Apr 3, 2026"\n03/25/2026\n','d').csv,'d\n2026-04-03\n2026-03-25\n');
+});
+test('property: full and short month names in either order yield the same ISO date', () => {
+  const months = 'January February March April May June July August September October November December'.split(' ');
+  for (const [i,name] of months.entries()) {
+    for (let d=1; d<=31; d++) {
+      if (!isCalendarDate(2024,i+1,d)) continue;
+      const iso = `2024-${String(i+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      assert.deepEqual(auditDates([`${d} ${name} 2024`, `${name.slice(0,3).toUpperCase()} ${d} 2024`]).converted,[iso,iso]);
+    }
+  }
+});
 test('proven day-first column converts to ISO', () => {
   const r = auditDates(['03/04/2026','25/03/2026','04/04/2026']);
   assert.equal(r.verdict,'PROVEN_DAY_FIRST'); assert.equal(r.orderSource,'evidence');

@@ -28,15 +28,15 @@ auditCSVColumn('name,joined\nAsha,03/04/2026\nRavi,25/03/2026\n', 'joined').csv;
 // 'name,joined\nAsha,2026-04-03\nRavi,2026-03-25\n'
 ```
 
-Run the example: `node examples/example.mjs` · Run tests: `npm test` (11 tests: known values, leap years, mixed/unprovable refusal, CSV quoting, 500-case seeded property test, EN/HI/MR parity).
+Run the example: `node examples/example.mjs` · Run tests: `npm test` (known values, leap years, mixed/unprovable refusal, CSV quoting, property tests, EN/HI/MR parity).
 
 ## Verdicts
 
 | Verdict | Meaning | Converts? |
 |---|---|---|
 | `PROVEN_DAY_FIRST` / `PROVEN_MONTH_FIRST` | Evidence rows prove the order | Yes, to ISO 8601 |
-| `ALL_UNAMBIGUOUS` | Only ISO / same-both-ways dates | Yes |
-| `UNPROVABLE` | Every date reads both ways | **No — refused** (unless you explicitly pass `order`) |
+| `ALL_UNAMBIGUOUS` | ISO, named months or same-both-ways dates | Yes |
+| `UNPROVABLE` | Ambiguous numeric dates without proof of order | **No — refused** (unless you explicitly pass `order`) |
 | `MIXED` | Proof of both orders in one column | **No** — split the column first |
 | `EMPTY` | No dates found | No |
 
@@ -48,11 +48,11 @@ Spreadsheet import and most parsers (including `pandas.to_datetime` without an e
 
 ## Honest status & limits
 
-v0.1.0, working and tested. Numeric dates only (`DD/MM/YYYY`, `MM/DD/YYYY`, `-`/`.` separators, ISO 8601); month-name dates (`3 Apr 2026`) are on the roadmap. Two-digit years are read as 20xx and flagged. It proves the *order*, not that the dates themselves are correct.
+Alongside numeric dates (`DD/MM/YYYY`, `MM/DD/YYYY`, `-`/`.` separators, ISO 8601), the checker accepts English month names in full or abbreviated to three letters, with a four-digit year: `3 Apr 2026`, `Apr 3 2026`, `April 3, 2026`. These convert to `2026-04-03` without proving the order of a numeric date like `03/04/2026` in the same column. Two-digit years in numeric dates are read as 20xx and flagged.
 
 ## Roadmap
 
-See GitHub issues: month-name formats, whole-CSV multi-column audit, CLI, and a spreadsheet add-on guide.
+See GitHub issues: whole-CSV multi-column audit, CLI, and a spreadsheet add-on guide.
 
 ## Contributing & licence
 
